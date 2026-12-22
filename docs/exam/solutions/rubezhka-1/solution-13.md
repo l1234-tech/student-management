@@ -50,7 +50,6 @@ class StudentRepository:
     def get_by_id(self, isu_id):
         return self._students.get(isu_id)
 
-
 class StudentService:
     def __init__(self, repository):
         self._repository = repository
