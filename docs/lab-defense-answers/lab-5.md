@@ -166,6 +166,7 @@ SPA (Single Page Application) — архитектура веб-приложен
 ```
 
 /students/123456
+
 ```text
 /profile
 /admin
@@ -293,6 +294,7 @@ SSR и CSR могут использоваться вместе. Наприме�
 **Пример в нашей лабораторной**
 
 В nuxt.config.ts указано:
+
 ```text
 export default defineNuxtConfig({
     ssr: true
@@ -466,24 +468,28 @@ HTML создаётся заранее на этапе сборки прилож
 **Схема**
 
 Исходный код
+
 ```text
     |
     v
 ```
 
 Build
+
 ```text
     |
     v
 ```
 
 Готовые HTML-файлы
+
 ```text
     |
     v
 ```
 
 CDN / Hosting
+
 ```text
     |
     v
@@ -576,6 +582,7 @@ ISR — стратегия, которая позволяет обновлять
 
 Важное уточнение про проект
 В лабораторной №5 в nuxt.config.ts настроено:
+
 ```text
 export default defineNuxtConfig({
     ssr: true
@@ -587,6 +594,7 @@ export default defineNuxtConfig({
 **Кроме того, в конфигурации присутствует**
 
 routeRules: {
+
 ```text
     '/**': {
         headers: {
@@ -619,6 +627,7 @@ routeRules: {
 **Представим веб-приложение**
 
 Router
+
 ```text
   |
   ├── /about       → SSG
@@ -802,6 +811,7 @@ const id = Math.random();
 На сервере будет сгенерировано одно значение, а в браузере — другое. Разметка не совпадёт.
 
 2. Использование текущего времени
+
 ```vue
 <script setup>
 const now = new Date().toLocaleString();
@@ -830,6 +840,7 @@ const theme = localStorage.getItem("theme");
 Если на сервере отображается light, а на клиенте dark, возникает несовпадение.
 
 4. Разная логика по окружению
+
 ```vue
 <template>
     <p v-if="typeof window !== 'undefined'">
@@ -849,6 +860,7 @@ const theme = localStorage.getItem("theme");
 **Например**
 
 <p>
+
 ```vue
     Текст
     <div>Блок</div>
@@ -928,6 +940,7 @@ Streaming SSR решает эту проблему: сервер может от
 **Представим страницу**
 
 StudentPage
+
 ```text
 ├── Header
 ├── StudentInfo
@@ -977,6 +990,7 @@ Fallback — временное содержимое, которое отобр�
 **Например**
 
 <Suspense fallback={<p>Загружаем историю студента...</p>}>
+
 ```text
     <StudentHistory />
 ```
@@ -1404,6 +1418,7 @@ app/layouts/
 **Пример**
 
 <!-- app/layouts/default.vue -->
+
 ```vue
 <template>
     <div>
@@ -1437,6 +1452,7 @@ app/layouts/
 ```
 
 definePageMeta({
+
 ```text
     layout: "default"
 });
@@ -1585,6 +1601,7 @@ Nuxt Router может заранее подготовить ресурсы ма
 **При переходе из таблицы студентов в карточку**
 
 <NuxtLink :to="`/students/${student.ISU}`">
+
 ```text
     {{ student.name }}
 ```
@@ -1630,6 +1647,7 @@ REST API — интерфейс взаимодействия между клие
 Есть два основных варианта.
 
 1. Запрос в браузере
+
 ```ts
 const response = await fetch("/api/students");
 
@@ -1727,6 +1745,7 @@ useStudents.ts
  ↓
 useApi.ts
  ↓
+
 ```text
 server/api/backend/[...path].ts
 ```
@@ -1775,6 +1794,7 @@ Request Waterfall (водопад запросов) — ситуация, ког
 - список уведомлений.
 Каждый запрос занимает примерно 300 мс.
 Последовательная загрузка
+
 ```ts
 const user = await fetchUser();
 const settings = await fetchSettings();
@@ -1799,6 +1819,7 @@ T = 300 + 300 + 300 = 900 \text{ мс}
 **Если запросы независимы, их можно запустить одновременно**
 
 const [user, settings, notifications] =
+
 ```ts
     await Promise.all([
         fetchUser(),
@@ -1845,6 +1866,7 @@ const responses = await Promise.all(requests);
 **После получения ответов их нужно обработать**
 
 const [user, settings, notifications] =
+
 ```ts
     await Promise.all([
         fetch("/api/user").then(r => r.json()),
@@ -1873,6 +1895,7 @@ const user = await fetchUser();
 ```
 
 const [orders, settings, notifications] =
+
 ```ts
     await Promise.all([
         fetchOrders(user.id),
@@ -1885,6 +1908,7 @@ Promise.all и ошибки
 У Promise.all есть особенность: если один из Promise отклоняется, общий Promise тоже отклоняется.
 
 Если необходимо получить результаты всех запросов, даже когда часть из них завершилась ошибкой, можно использовать Promise.allSettled():
+
 ```ts
 const results = await Promise.allSettled([
     fetchUser(),
@@ -1895,6 +1919,7 @@ const results = await Promise.allSettled([
 ]);
 
 for (const result of results) {
+
 ```text
     if (result.status === "fulfilled") {
         console.log("Данные:", result.value);
@@ -2378,6 +2403,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 ```
 
 definePageMeta({
+
 ```text
     requiresAuth: true,
     roles: ["ADMIN"]
@@ -2477,6 +2503,7 @@ Nuxt Tutorial+1
 2. Success
 
 Данные успешно получены.
+
 ```vue
 <ul v-else-if="students?.length">
     <li
@@ -2494,6 +2521,7 @@ Nuxt Tutorial+1
 Запрос завершился успешно, но данных нет.
 
 Это не ошибка. Например, поиск студентов по фильтру не дал результатов.
+
 ```vue
 <p v-else-if="students?.length === 0">
     Студенты не найдены.
@@ -2504,6 +2532,7 @@ Nuxt Tutorial+1
 4. Error
 
 Запрос завершился ошибкой.
+
 ```vue
 <p v-if="error">
     Не удалось загрузить студентов.
